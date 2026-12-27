@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ModerationProvider } from '../context/ModerationContext.jsx'
+import { RouteSeoManager } from '../utils/seo.js'
 import SiteLayout from '../components/layout/SiteLayout.jsx'
 import ConsoleLayout from '../components/layout/ConsoleLayout.jsx'
 import HomePage from '../pages/HomePage.jsx'
@@ -19,6 +20,7 @@ import '../styles/site.css'
 export default function App() {
   return (
     <ModerationProvider>
+      <RouteSeoManager />
       <Routes>
         {/* Public Website Routes */}
         <Route element={<SiteLayout />}>
