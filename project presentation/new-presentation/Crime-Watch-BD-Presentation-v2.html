@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crime Watch BD — প্রজেক্ট প্রগ্রেস প্রেজেন্টেশন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary-green: #10b981;
+      --mint: #6ee7b7;
+      --dark-green: #06402f;
+      --navy: #091a29;
+      --mid-navy: #0d2f44;
+      --card-bg: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      --text-title: #ffffff;
+      --text-sub: #a5c4d4;
+      --text-body: #d1e2ec;
+      --text-muted: #8da4b5;
+      --glass-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #06121d;
+      color: var(--text-body);
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #presentation-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 25%, #0e2738 0%, #050e17 100%);
+      overflow: hidden;
+      padding: 18px;
+    }
+
+    .slide-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1720px;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 96px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.15);
+      background: #091a29;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.985);
+      transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 50px;
+      background: linear-gradient(135deg, #091a29 0%, #0d2f44 50%, #06402f 100%);
+      z-index: 1;
+      overflow: hidden;
+      color: var(--text-body);
+    }
+
+    .slide.active { opacity: 1; visibility: visible; transform: scale(1); z-index: 2; }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.18) 0%, transparent 60%),
+        radial-gradient(circle at 15% 85%, rgba(14, 116, 144, 0.18) 0%, transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      right: 2%;
+      bottom: -8%;
+      width: 500px;
+      height: 560px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke="%236ee7b7" stroke-width="1.2" opacity="0.08"><polygon points="60,20 120,15 155,50 170,95 180,160 140,210 110,230 85,215 50,190 30,130 25,80 40,40"/></svg>');
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes elemFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes elemPop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    .slide.active .slide-header { animation: elemFadeUp 0.4s ease 0.05s both; }
+    .slide.active .col-left-60, .slide.active .recap-grid { animation: elemFadeUp 0.45s ease 0.12s both; }
+    .slide.active .col-right-40, .slide.active .col-right-55 { animation: elemPop 0.5s ease 0.18s both; }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .slide-tagline-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--mint);
+      background: rgba(110, 231, 183, 0.12);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      padding: 3px 12px;
+      border-radius: 9999px;
+    }
+
+    .slide-category { font-size: 0.84rem; font-weight: 600; color: var(--text-muted); }
+    .slide-title { font-size: 1.98rem; font-weight: 800; color: var(--text-title); line-height: 1.22; }
+    .slide-subtitle { font-size: 0.98rem; color: var(--text-sub); margin-top: 3px; }
+
+    .slide-meta-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .slide-body { flex: 1; display: flex; gap: 24px; overflow: hidden; }
+    .col-left-60 { flex: 0.92; display: flex; flex-direction: column; gap: 12px; overflow: hidden; justify-content: center; }
+    .col-right-40 { flex: 1.12; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; min-width: 0; }
+    .col-right-55 { flex: 1.25; display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0; }
+
+    .recap-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      align-content: start;
+    }
+
+    .glass-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--glass-shadow), var(--card-highlight);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .glass-box h3 { font-size: 1.12rem; font-weight: 700; color: var(--mint); margin-bottom: 7px; }
+    .glass-box p { font-size: 0.94rem; color: var(--text-body); line-height: 1.58; }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .feature-icon-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+    }
+
+    .feature-text h4 { font-size: 0.96rem; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+    .feature-text p { font-size: 0.86rem; color: var(--text-sub); line-height: 1.45; }
+
+    /* Mockup Containers (Zero Awkward Cropping with object-fit: contain) */
+    .screen-mockup {
+      width: 100%;
+      height: 100%;
+      max-height: 465px;
+      background: #071522;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mockup-toolbar {
+      height: 28px;
+      background: #06121c;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      padding: 0 11px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mockup-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .mockup-dot.red { background: #f87171; }
+    .mockup-dot.yellow { background: #fbbf24; }
+    .mockup-dot.green { background: #34d399; }
+
+    .mockup-url-bar {
+      margin-left: 8px;
+      flex: 1;
+      height: 17px;
+      background: #0d2638;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      color: #7dd3fc;
+      font-family: 'Plus Jakarta Sans', monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mockup-img-wrap {
+      flex: 1;
+      overflow: hidden;
+      background: #050f18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .mockup-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    /* 3-Panel Admin Layout (Login + Dashboard + Report Check) */
+    .triple-mockup-grid {
+      width: 100%;
+      height: 100%;
+      max-height: 465px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.72fr;
+      gap: 10px;
+    }
+
+    /* 2-Panel Side-by-Side Super Admin Layout */
+    .pair-mockup-grid {
+      width: 100%;
+      height: 100%;
+      max-height: 465px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .callout-box {
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      grid-column: 1 / -1;
+    }
+    .callout-box.green { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(110, 231, 183, 0.35); color: #a7f3d0; }
+    .callout-box.navy { background: rgba(14, 116, 144, 0.18); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      margin-top: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .slide-footer strong { color: #ffffff; }
+    .slide-footer strong.team-highlight { color: var(--mint); font-weight: 800; }
+
+    /* Slide 1: Cover & Team Roster */
+    .slide-cover { padding: 48px 60px; justify-content: space-between; }
+    .cover-top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(110, 231, 183, 0.15);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 5px 16px;
+      border-radius: 9999px;
+      color: #6ee7b7;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .cover-main-title { font-size: 3.1rem; font-weight: 800; color: #ffffff; line-height: 1.15; margin: 14px 0 8px; }
+    .cover-tagline { font-size: 1.25rem; color: #bdd5e4; max-width: 85%; line-height: 1.45; }
+
+    .team-panel {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 18px 24px;
+    }
+    .team-panel-heading {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .team-editorial-col small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8da4b5;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+    .team-editorial-col strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .team-editorial-col strong.is-mint { color: var(--mint); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .team-member-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .team-member-card.is-lead {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(110, 231, 183, 0.35);
+    }
+    .team-member-card strong { display: block; font-size: 1rem; color: #ffffff; }
+    .team-member-card small { display: block; font-size: 0.8rem; color: var(--mint); font-weight: 600; margin-top: 2px; }
+    .team-member-card:not(.is-lead) small { color: var(--text-sub); font-weight: 500; }
+
+    /* Slide 9: Dedicated Thank You / Ending Slide (Matching Original v1 Closing) */
+    .slide-thankyou { text-align: center; justify-content: center; align-items: center; gap: 20px; }
+    .thankyou-badge {
+      background: rgba(110, 231, 183, 0.15);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      color: #6ee7b7;
+      padding: 6px 18px;
+      border-radius: 9999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .thankyou-title { font-size: 3.4rem; font-weight: 800; color: #ffffff; line-height: 1.2; }
+    .thankyou-sub { font-size: 1.3rem; color: #bdd5e4; max-width: 68%; margin: 0 auto; line-height: 1.5; }
+    .team-badge-big {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 22px 42px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+      max-width: 860px;
+      width: 100%;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+    .closing-editorial-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: left;
+    }
+
+    /* Nav Bar */
+    #nav-bar {
+      height: 64px;
+      background: #050f18;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      color: #94a3b8;
+    }
+    .nav-left, .nav-center, .nav-right { display: flex; align-items: center; gap: 14px; }
+    .brand-logo-text { color: #ffffff; font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary-green); }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-btn.primary { background: #10b981; border-color: #10b981; color: #ffffff; }
+    .slide-counter { font-size: 1rem; font-weight: 700; color: #ffffff; background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 8px; }
+    #progress-bar { position: absolute; top: 0; left: 0; height: 4px; background: linear-gradient(90deg, #10b981, #38bdf8); width: 11.1%; transition: width 0.3s ease; z-index: 101; }
+
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      body { background: #091a29 !important; overflow: visible !important; height: auto !important; }
+      #presentation-container { padding: 0 !important; height: auto !important; display: block !important; background: none !important; }
+      .slide-stage { max-width: none !important; max-height: none !important; aspect-ratio: auto !important; box-shadow: none !important; border-radius: 0 !important; }
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        width: 16in !important;
+        height: 9in !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        display: flex !important;
+        padding: 0.56in 0.7in !important;
+        background: linear-gradient(135deg, #091a29 0%, #0d2f44 50%, #06402f 100%) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #nav-bar, #progress-bar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <div id="presentation-container">
+    <div class="slide-stage">
+
+      <!-- SLIDE 1: COVER & TEAM OVERVIEW -->
+      <section class="slide slide-cover active" data-slide="1">
+        <div>
+          <span class="cover-top-badge">Crime Watch BD · প্রজেক্ট প্রগ্রেস আপডেট</span>
+          <h1 class="cover-main-title">Crime Watch BD:<br>জনস্বার্থে তথ্য, যাচাই ও নিরাপদ প্রকাশনা</h1>
+          <p class="cover-tagline">
+            প্রথম ধাপের মৌলিক কাঠামোর পর নতুন গ্লাস মরফিজম UI, Blood Finder সংযুক্তি, লাইভ ট্র্যাকিং আইডি এবং স্বতন্ত্র অ্যাডমিন ও সুপার অ্যাডমিন মডারেশন ওয়ার্কফ্লোর অগ্রগতি প্রতিবেদন।
+          </p>
+        </div>
+
+        <div class="team-panel">
+          <div class="team-panel-heading">
+            <div class="team-editorial-col">
+              <small>প্রকল্পের দল (TEAM)</small>
+              <strong class="is-mint">Team Headache</strong>
+            </div>
+            <div class="team-editorial-col">
+              <small>দায়িত্ব ও ভূমিকা</small>
+              <strong>Lead Architect &amp; Eng. Team</strong>
+            </div>
+          </div>
+          <div class="team-grid">
+            <div class="team-member-card is-lead">
+              <strong>Md Shazzad Hosen</strong>
+              <small>Team Leader</small>
+            </div>
+            <div class="team-member-card is-lead">
+              <strong>Md Mahinul Islam Momin</strong>
+              <small>Assistant Team Leader</small>
+            </div>
+            <div class="team-member-card">
+              <strong>Md Nahid Hossen</strong>
+              <small>Team Member</small>
+            </div>
+            <div class="team-member-card">
+              <strong>Md Minhazul Islam</strong>
+              <small>Team Member</small>
+            </div>
+            <div class="team-member-card">
+              <strong>Shurity Paul</strong>
+              <small>Team Member</small>
+            </div>
+            <div class="team-member-card">
+              <strong>Sadiya Islam Shotabdy</strong>
+              <small>Team Member</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: PREVIOUS PRESENTATION RECAP (PART 1: PURPOSE & ETHICAL FOUNDATION) -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tagline-wrap"><span class="slide-badge">পূর্ববর্তী প্রেজেন্টেশন সারসংক্ষেপ · ১</span><span class="slide-category">Purpose &amp; Ethical Foundation</span></div>
+            <h2 class="slide-title">মূল উদ্দেশ্য ও নৈতিক ভিত্তি</h2>
+            <p class="slide-subtitle">দায়িত্বশীল জনস্বার্থ প্ল্যাটফর্ম হিসেবে আমাদের মৌলিক অবস্থান ও নীতিমালা</p>
+          </div>
+          <div class="slide-meta-pill">Recap · Part 1</div>
+        </div>
+        <div class="recap-grid">
+          <div class="glass-box">
+            <h3>১. প্রকল্পের মূল লক্ষ্য</h3>
+            <p>নাগরিকরা যাতে অনিয়ম ও অপরাধের তথ্য সুনির্দিষ্ট প্রমাণাদিসহ জানাতে পারেন এবং যাচাইয়ের পর জনস্বার্থে নির্ভরযোগ্য তথ্য সামনে আসে—সেই নিরাপদ মাধ্যম তৈরি করা।</p>
+          </div>
+          <div class="glass-box">
+            <h3>২. অভিযোগ মানেই প্রমাণিত অপরাধ নয়</h3>
+            <p>কোনো অভিযোগ জমা পড়লেই সংশ্লিষ্ট ব্যক্তিকে অপরাধী হিসেবে ধরে নেওয়া হয় না। প্রতিটি তথ্য নিরপেক্ষ মানবিক পর্যালোচনা ও সূত্র যাচাইয়ের মধ্য দিয়ে যায়।</p>
+          </div>
+          <div class="glass-box">
+            <h3>৩. স্বয়ংক্রিয় প্রকাশনা পরিহার</h3>
+            <p>সোশ্যাল মিডিয়া ট্রায়াল বা ভিত্তিহীন চরিত্রহনন এড়াতে কোনো অভিযোগ সরাসরি জনসমক্ষে প্রকাশ করা হয় না; কেবল যাচাইকৃত ও প্রকাশযোগ্য তথ্যই সামনে আসে।</p>
+          </div>
+          <div class="glass-box">
+            <h3>৪. ব্যবহারকারীর নিরাপত্তা ও স্বচ্ছতা</h3>
+            <p>অ্যাকাউন্ট ছাড়া তথ্য দেওয়ার সুযোগ থাকলেও নেটওয়ার্ক লগ বা ফাইলের মেটাডেটা থেকে পরিচয়ের সূত্র থাকতে পারে—এই বাস্তবতা নাগরিককে স্পষ্টভাবে জানানো হয়।</p>
+          </div>
+          <div class="callout-box green">
+            <strong>নৈতিক অঙ্গীকার:</strong> আমাদের প্ল্যাটফর্ম কোনো সরকারি সংস্থা বা আদালত নয়; এটি দায়িত্বশীল নাগরিক সচেতনতা ও সহায়তার একটি স্বতন্ত্র উদ্যোগ।
+          </div>
+        </div>
+        <div class="slide-footer"><span>Crime Watch BD · <strong class="team-highlight">Team Headache</strong></span></div>
+      </section>
+
+      <!-- SLIDE 3: PREVIOUS PRESENTATION RECAP (PART 2: CORE WORKFLOW & STRUCTURE) -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tagline-wrap"><span class="slide-badge">পূর্ববর্তী প্রেজেন্টেশন সারসংক্ষেপ · ২</span><span class="slide-category">Core Workflow &amp; Structure</span></div>
+            <h2 class="slide-title">মূল কর্মপ্রবাহ ও কাঠামোগত ভিত্তি</h2>
+            <p class="slide-subtitle">৫-ধাপের অভিযোগ দাখিল, প্রশাসনিক অবস্থান এবং জরুরি হেল্পলাইন সমন্বয়</p>
+          </div>
+          <div class="slide-meta-pill">Recap · Part 2</div>
+        </div>
+        <div class="recap-grid">
+          <div class="glass-box">
+            <h3>১. ৫-ধাপের অভিযোগ দাখিল ফরম</h3>
+            <p>ঘটনাস্থল, সময় ও তারিখ (নির্দিষ্ট, আনুমানিক বা অজানা), ঘটনার বিস্তারিত বিবরণ, তথ্য-প্রমাণ এবং চূড়ান্ত পর্যালোচনা—এই পাঁচ ধাপে গোছানো তথ্য সংগ্রহ।</p>
+          </div>
+          <div class="glass-box">
+            <h3>২. বাংলাদেশের প্রশাসনিক কাঠামো</h3>
+            <p>সারা দেশের ৮টি বিভাগ, ৬৪টি জেলা এবং ৪৯৫টি উপজেলার ধারাবাহিক নির্বাচনের পাশাপাশি ওয়ার্ড, এলাকা ও ল্যান্ডমার্ক লেখার সুস্পষ্ট ব্যবস্থা।</p>
+          </div>
+          <div class="glass-box">
+            <h3>৩. জাতীয় জরুরি হটলাইন সমন্বয়</h3>
+            <p>তাৎক্ষণিক বিপদে অনলাইন ফরমের বদলে সরাসরি সরকারি সেবা ৯৯৯, ১০৯ (নারী ও শিশু), ১০৯৮ (শিশু), ৩৩৩ ও ১৬৪৩০-এ যোগাযোগের নির্দেশনা।</p>
+          </div>
+          <div class="glass-box">
+            <h3>৪. সংবেদনশীল তথ্যের সুরক্ষা</h3>
+            <p>ভুয়া বা নমুনা অভিযোগ প্রদর্শন না করা, এবং প্রকাশের আগে ব্যক্তিগত নথি ও পরিচয়-ঝুঁকিপূর্ণ অংশ আড়াল রাখার সুস্পষ্ট নীতি।</p>
+          </div>
+          <div class="callout-box navy">
+            <strong>ভিত্তি থেকে অগ্রগতি:</strong> এই কাঠামোগত ভিত্তির ওপরই আমাদের বর্তমান ইন্টারফেস উন্নয়ন, ব্লাড ফাইন্ডার সংযুক্তি ও মডারেশন প্যানেল গড়ে উঠেছে।
+          </div>
+        </div>
+        <div class="slide-footer"><span>Crime Watch BD · <strong class="team-highlight">Team Headache</strong></span></div>
+      </section>
+
+      <!-- SLIDE 4: MAIN UI & BLOOD FINDER INTEGRATION (image 3) -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tagline-wrap"><span class="slide-badge">নতুন অগ্রগতি · ১</span><span class="slide-category">Main UI &amp; Blood Finder Integration</span></div>
+            <h2 class="slide-title">ফ্রস্টেড-গ্লাস UI ও Blood Finder সংযুক্তি</h2>
+            <p class="slide-subtitle">বাংলাদেশ ম্যাপ ব্যাকড্রপ, হোম-কেন্দ্রিক ইমার্জেন্সি প্যানেল এবং ডিরেক্ট নিউ-ট্যাব ব্লাড ফাইন্ডার</p>
+          </div>
+          <div class="slide-meta-pill">https://bpi-blood-finder.web.app/</div>
+        </div>
+        <div class="slide-body">
+          <div class="col-left-60">
+            <div class="feature-card"><div class="feature-icon-circle">🗺️</div><div class="feature-text"><h4>ফ্রস্টেড-গ্লাস ও দৃশ্যমান মানচিত্র</h4><p>সকল কার্ডকে স্বচ্ছ ফ্রস্টেড-গ্লাস স্টাইলে সাজানো হয়েছে যেন পেছনের বাংলাদেশের মানচিত্র স্পষ্ট থাকে এবং বাংলা লেখা সহজে পড়া যায়।</p></div></div>
+            <div class="feature-card"><div class="feature-icon-circle">🧭</div><div class="feature-text"><h4>হোম-স্কোপড ইমার্জেন্সি সাইড প্যানেল</h4><p>জরুরি সেবা ও দ্রুত সহায়তা প্যানেলটি শুধু হোম পেজে রাখা হয়েছে, ফলে অভ্যন্তরীণ পেজগুলো পূর্ণ মনোযোগ পায়।</p></div></div>
+            <div class="feature-card"><div class="feature-icon-circle">🩸</div><div class="feature-text"><h4>Blood Finder কার্ড ও নতুন ট্যাব লঞ্চ</h4><p>রাউন্ডেড গ্লাস স্টাইলের Blood Finder কার্ড যুক্ত হয়েছে, যা ক্লিক করলে সরাসরি নতুন ট্যাবে <code>bpi-blood-finder.web.app</code> খোলে।</p></div></div>
+          </div>
+          <div class="col-right-55">
+            <div class="screen-mockup">
+              <div class="mockup-toolbar"><span class="mockup-dot red"></span><span class="mockup-dot yellow"></span><span class="mockup-dot green"></span><div class="mockup-url-bar">Crime Watch BD · Main UI &amp; Blood Finder</div></div>
+              <div class="mockup-img-wrap"><img src="../image%203/Main%20ui%20and%20blood%20finder%20intigrated%20image.png" alt="Main UI and Blood Finder Integration"></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Crime Watch BD · <strong class="team-highlight">Team Headache</strong></span></div>
+      </section>
+
+      <!-- SLIDE 5: PUBLISHED REPORTS & TRACKING ID (image 3) -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tagline-wrap"><span class="slide-badge">নতুন অগ্রগতি · ২</span><span class="slide-category">Published Reports &amp; Tracking ID</span></div>
+            <h2 class="slide-title">প্রকাশিত প্রতিবেদন ও ট্র্যাকিং আইডি সার্চ</h2>
+            <p class="slide-subtitle">ট্র্যাকিং আইডি দিয়ে অবস্থা অনুসন্ধান এবং হোম ও প্রকাশিত সিদ্ধান্ত পেজের সমন্বয়</p>
+          </div>
+          <div class="slide-meta-pill">/submit → /reports &amp; /</div>
+        </div>
+        <div class="slide-body">
+          <div class="col-left-60">
+            <div class="feature-card"><div class="feature-icon-circle">🎫</div><div class="feature-text"><h4>স্বয়ংক্রিয় ট্র্যাকিং আইডি প্রদান</h4><p>৫-ধাপের ফর্ম দাখিল করার সাথে সাথে একটি অনন্য <code>CWBD-2026-XXXX</code> ট্র্যাকিং আইডি তৈরি হয় ও অ্যাডমিন কিউতে পৌঁছে যায়।</p></div></div>
+            <div class="feature-card"><div class="feature-icon-circle">🔎</div><div class="feature-text"><h4>ডেডিকেটেড ট্র্যাকিং সার্চ বক্স</h4><p><code>প্রকাশিত সিদ্ধান্ত</code> পেজের শীর্ষে ট্র্যাকিং আইডি দিয়ে অভিযোগের বর্তমান অবস্থা (৬টি ধাপের কোন পর্যায়ে আছে) দেখা যায়।</p></div></div>
+            <div class="feature-card"><div class="feature-icon-circle">✓</div><div class="feature-text"><h4>সমন্বিত প্রকাশিত প্রতিবেদন</h4><p>অ্যাডমিন কোনো রিপোর্ট <code>Published</code> করলে তা একই সাথে <code>/reports</code> ও হোম পেজে দৃশ্যমান হয় এবং নিরাপদ প্রমাণ দেখার সুযোগ দেয়।</p></div></div>
+          </div>
+          <div class="col-right-55">
+            <div class="screen-mockup">
+              <div class="mockup-toolbar"><span class="mockup-dot red"></span><span class="mockup-dot yellow"></span><span class="mockup-dot green"></span><div class="mockup-url-bar">/reports · প্রকাশিত সিদ্ধান্ত ও ট্র্যাকিং সার্চ</div></div>
+              <div class="mockup-img-wrap"><img src="../image%203/prokasito%20protibedon.png" alt="Published Reports and Tracking ID"></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Crime Watch BD · <strong class="team-highlight">Team Headache</strong></span></div>
+      </section>
+
+      <!-- SLIDE 6: ADMIN LOGIN, ADMIN DASHBOARD & REPORT CHECK (image 3) -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tagline-wrap"><span class="slide-badge">নতুন অগ্রগতি · ৩</span><span class="slide-category">Admin Login, Dashboard &amp; Report Check</span></div>
+            <h2 class="slide-title">স্বতন্ত্র অ্যাডমিন কনসোল ও রিপোর্ট যাচাই</h2>
+            <p class="slide-subtitle">অ্যাডমিন লগইন, ৬-ধাপের ড্যাশবোর্ড এবং Proof Inspector + Victim-Safe চেকলিস্ট</p>
+          </div>
+          <div class="slide-meta-pill">/admin/login · /admin/dashboard</div>
+        </div>
+        <div class="slide-body">
+          <div class="col-left-60" style="flex: 0.78;">
+            <div class="feature-card"><div class="feature-icon-circle">🔒</div><div class="feature-text"><h4>স্বতন্ত্র অ্যাডমিন লগইন</h4><p>পাবলিক নেভবার বা সাইডবার ছাড়া পরিচ্ছন্ন লগইন স্ক্রিন; স্থগিত (<code>Paused</code>) অ্যাকাউন্ট ব্লক করা হয়।</p></div></div>
+            <div class="feature-card"><div class="feature-icon-circle">৬</div><div class="feature-text"><h4>৬টি মডারেশন ওয়ার্কফ্লো স্টেট</h4><p><code>New Report</code>, <code>In Review</code>, <code>Reviewed</code>, <code>Published</code>, <code>Unpublished</code> ও <code>Refused</code> (কারণসহ)।</p></div></div>
+            <div class="feature-card"><div class="feature-icon-circle">🛡️</div><div class="feature-text"><h4>প্রমাণ যাচাই ও ভিক্টিম সুরক্ষা</h4><p>ছবি, ডকুমেন্ট ও ভিডিও প্রিভিউ, <code>Safe to Publish</code> টগল এবং ৩-শর্তের ভিক্টিম-নিরাপদ চেকলিস্ট।</p></div></div>
+          </div>
+          <div class="col-right-55" style="flex: 1.32;">
+            <div class="triple-mockup-grid">
+              <div class="screen-mockup">
+                <div class="mockup-toolbar"><span class="mockup-dot red"></span><span class="mockup-dot yellow"></span><span class="mockup-dot green"></span><div class="mockup-url-bar">/admin/login</div></div>
+                <div class="mockup-img-wrap"><img src="../image%203/admin%20login.png" alt="Admin Login"></div>
+              </div>
+              <div class="screen-mockup">
+                <div class="mockup-toolbar"><span class="mockup-dot red"></span><span class="mockup-dot yellow"></span><span class="mockup-dot green"></span><div class="mockup-url-bar">/admin/dashboard</div></div>
+                <div class="mockup-img-wrap"><img src="../image%203/admin%20dashboard.png" alt="Admin Dashboard"></div>
+              </div>
+              <div class="screen-mockup">
+                <div class="mockup-toolbar"><span class="mockup-dot red"></span><span class="mockup-dot yellow"></span><span class="mockup-dot green"></span><div class="mockup-url-bar">Report Check</div></div>
+                <div class="mockup-img-wrap"><img src="../image%203/repoart%20chake%20.png" alt="Report Check and Proof Inspector"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Crime Watch BD · <strong class="team-highlight">Team Headache</strong></span></div>
+      </section>
+
+      <!-- SLIDE 7: SUPER ADMIN LOGIN & SUPER ADMIN DASHBOARD (image 3) -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tagline-wrap"><span class="slide-badge">নতুন অগ্রগতি · ৪</span><span class="slide-category">Super Admin Login &amp; Governance Dashboard</span></div>
+            <h2 class="slide-title">সংরক্ষিত সুপার অ্যাডমিন লগইন ও ড্যাশবোর্ড</h2>
+            <p class="slide-subtitle">অ্যাডমিন অ্যাকাউন্ট তৈরি, Pause/Resume নিয়ন্ত্রণ, Delete নিশ্চিতকরণ এবং অডিট লগ</p>
+          </div>
+          <div class="slide-meta-pill">/super-admin/login · /super-admin/dashboard</div>
+        </div>
+        <div class="slide-body">
+          <div class="col-left-60" style="flex: 0.85;">
+            <div class="feature-card"><div class="feature-icon-circle">🔐</div><div class="feature-text"><h4>লুকানো স্বতন্ত্র প্রবেশাধিকার</h4><p>সাধারণ পাবলিক মেনু, হেডার বা ফুটার থেকে সম্পূর্ণ বিচ্ছিন্ন রুট কী-নির্ভর লগইন ও গভর্ন্যান্স কনসোল।</p></div></div>
+            <div class="feature-card"><div class="feature-icon-circle">👥</div><div class="feature-text"><h4>অ্যাডমিন তৈরি, Pause/Resume ও Delete</h4><p>নতুন অ্যাডমিন যুক্ত করা, প্রয়োজনে অ্যাকাউন্ট স্থগিত/সক্রিয় রাখা এবং নিশ্চিতকরণসহ অপসারণ।</p></div></div>
+            <div class="feature-card"><div class="feature-icon-circle">📜</div><div class="feature-text"><h4>সকল কার্যক্রমের অডিট লগ</h4><p>অ্যাডমিন অ্যাকাউন্ট পরিবর্তন ও রিপোর্টের প্রতিটি স্ট্যাটাস বদলের ইতিহাস স্বয়ংক্রিয়ভাবে লিপিবদ্ধ থাকে।</p></div></div>
+          </div>
+          <div class="col-right-55" style="flex: 1.25;">
+            <div class="pair-mockup-grid">
+              <div class="screen-mockup">
+                <div class="mockup-toolbar"><span class="mockup-dot red"></span><span class="mockup-dot yellow"></span><span class="mockup-dot green"></span><div class="mockup-url-bar">/super-admin/login</div></div>
+                <div class="mockup-img-wrap"><img src="../image%203/super%20admin%20login.png" alt="Super Admin Login"></div>
+              </div>
+              <div class="screen-mockup">
+                <div class="mockup-toolbar"><span class="mockup-dot red"></span><span class="mockup-dot yellow"></span><span class="mockup-dot green"></span><div class="mockup-url-bar">/super-admin/dashboard</div></div>
+                <div class="mockup-img-wrap"><img src="../image%203/super%20admin%20dashboard%20.png" alt="Super Admin Dashboard"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Crime Watch BD · <strong class="team-highlight">Team Headache</strong></span></div>
+      </section>
+
+      <!-- SLIDE 8: NEXT STEPS & FUTURE ROADMAP -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <div class="slide-tagline-wrap"><span class="slide-badge">পরবর্তী পদক্ষেপ</span><span class="slide-category">Future Roadmap &amp; Readiness</span></div>
+            <h2 class="slide-title">আগামী পরিকল্পনা ও বাস্তব ব্যবহারের প্রস্তুতি</h2>
+            <p class="slide-subtitle">সুরক্ষিত ব্যাকএন্ড সংযোগ, তথ্য সুরক্ষা জোরদার এবং পূর্ণাঙ্গ প্রোডাকশন প্রস্তুতি</p>
+          </div>
+          <div class="slide-meta-pill">Roadmap</div>
+        </div>
+        <div class="recap-grid">
+          <div class="glass-box">
+            <h3>১. এনক্রিপ্টেড ব্যাকএন্ড ও ডাটাবেজ</h3>
+            <p>সুরক্ষিত সার্ভার, এনক্রিপ্টেড ডাটাবেজ এবং প্রকৃত টোকেন-ভিত্তিক প্রমাণীকরণ ব্যবস্থা যুক্ত করে সকল রিপোর্ট ও মডারেশন স্থায়ীভাবে সংরক্ষণ করা।</p>
+          </div>
+          <div class="glass-box">
+            <h3>২. স্বয়ংক্রিয় মেটাডেটা ও EXIF স্ক্রাবিং</h3>
+            <p>আপলোডকৃত ছবি ও ভিডিও থেকে স্বয়ংক্রিয়ভাবে ডিভাইস তথ্য ও GPS/EXIF লোকেশন মুছে ফেলে ভিক্টিমের সর্বোচ্চ সুরক্ষা নিশ্চিত করা।</p>
+          </div>
+          <div class="glass-box">
+            <h3>৩. ২-ফ্যাক্টর অথেনটিকেশন (2FA) ও RBAC</h3>
+            <p>অ্যাডমিন ও সুপার অ্যাডমিনদের জন্য ২-ফ্যাক্টর নিরাপত্তা এবং অঞ্চলভিত্তিক রোল-নিয়ন্ত্রিত প্রবেশাধিকার বাস্তবায়ন করা।</p>
+          </div>
+          <div class="glass-box">
+            <h3>৪. নিরাপত্তা নিরীক্ষা ও আইনগত ছাড়পত্র</h3>
+            <p>বাস্তব জনসাধারণের জন্য উন্মুক্ত করার আগে সাইবার নিরাপত্তা পরীক্ষা, আইনি পর্যালোচনা ও জরুরি হটলাইন যাচাই সম্পন্ন করা।</p>
+          </div>
+          <div class="callout-box green">
+            <strong>লক্ষ্য:</strong> প্রযুক্তিগত নিরাপত্তা ও আইনগত দায়বদ্ধতা নিশ্চিত করে বাংলাদেশের নাগরিকদের জন্য একটি বিশ্বস্ত জনস্বার্থ প্ল্যাটফর্ম উপহার দেওয়া।
+          </div>
+        </div>
+        <div class="slide-footer"><span>Crime Watch BD · <strong class="team-highlight">Team Headache</strong></span></div>
+      </section>
+
+      <!-- SLIDE 9: DEDICATED ENDING & THANK YOU SLIDE (Matching Original v1 Closing) -->
+      <section class="slide slide-thankyou" data-slide="9">
+        <span class="thankyou-badge">সমাপ্তি ও প্রশ্নোত্তর</span>
+        <h2 class="thankyou-title">ধন্যবাদ ও শুভেচ্ছা</h2>
+        <p class="thankyou-sub">
+          Crime Watch BD — সত্য, ন্যায়, ভিক্টিম সুরক্ষা এবং দায়িত্বশীল জনস্বার্থে প্রযুক্তির ইতিবাচক প্রয়োগে আমরা প্রতিজ্ঞাবদ্ধ।
+        </p>
+
+        <div class="team-badge-big">
+          <div class="closing-editorial-strip">
+            <div class="team-editorial-col">
+              <small>প্রকল্পের দল (TEAM)</small>
+              <strong class="is-mint" style="font-size: 1.65rem;">Team Headache</strong>
+            </div>
+            <div class="team-editorial-col">
+              <small>দায়িত্ব ও ভূমিকা</small>
+              <strong style="font-size: 1.45rem;">Lead Architect &amp; Eng. Team</strong>
+            </div>
+          </div>
+          <p style="font-size: 0.98rem; color: #c4dbe8; line-height: 1.55;">
+            Md Shazzad Hosen (Team Leader), Md Mahinul Islam Momin (Assistant Team Leader), Md Nahid Hossen, Md Minhazul Islam, Shurity Paul ও Sadiya Islam Shotabdy
+          </p>
+        </div>
+
+        <p style="font-size: 0.95rem; color: #8faec2; margin-top: 6px;">
+          যেকোনো প্রশ্ন, মতামত বা কৌশলগত আলোচনার জন্য উন্মুক্ত।
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+  <footer id="nav-bar">
+    <div class="nav-left">
+      <div class="brand-logo-text"><span class="brand-dot"></span> Crime Watch BD</div>
+      <span>|</span>
+      <span style="color: #6ee7b7; font-weight: 700;">Team Headache</span>
+    </div>
+    <div class="nav-center">
+      <button class="nav-btn" id="prev-btn">পূর্ববর্তী</button>
+      <span class="slide-counter" id="slide-indicator">০১ / ০৯</span>
+      <button class="nav-btn primary" id="next-btn">পরবর্তী</button>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" id="fullscreen-btn">ফুলস্ক্রিন (F)</button>
+      <button class="nav-btn" onclick="window.print()">PDF / প্রিন্ট</button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = document.querySelectorAll('.slide');
+      const total = slides.length;
+      let idx = 0;
+      const indicator = document.getElementById('slide-indicator');
+      const bar = document.getElementById('progress-bar');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const fsBtn = document.getElementById('fullscreen-btn');
+      const bn = (n) => String(n).padStart(2, '0').split('').map((d) => ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][+d] || d).join('');
+
+      function show(n) {
+        if (n < 0) n = 0;
+        if (n >= total) n = total - 1;
+        slides[idx].classList.remove('active');
+        idx = n;
+        slides[idx].classList.add('active');
+        indicator.textContent = `${bn(idx + 1)} / ${bn(total)}`;
+        bar.style.width = `${((idx + 1) / total) * 100}%`;
+        prevBtn.style.opacity = idx === 0 ? '0.45' : '1';
+      }
+      nextBtn.addEventListener('click', () => show(idx === total - 1 ? 0 : idx + 1));
+      prevBtn.addEventListener('click', () => show(idx - 1));
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx === total - 1 ? 0 : idx + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+        else if (e.key.toLowerCase() === 'f') { e.preventDefault(); fsBtn.click(); }
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

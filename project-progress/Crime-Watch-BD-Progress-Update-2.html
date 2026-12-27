@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Crime Watch BD — প্রজেক্ট প্রগ্রেস আপডেট ২ (Milestone 2)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", "Nirmala UI", sans-serif;
+      color: #162b3d;
+      font-size: 9.6pt;
+      line-height: 1.56;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+      padding-top: 6px;
+    }
+
+    .no-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Cover Banner */
+    .cover-card {
+      background: linear-gradient(135deg, #0b2234 0%, #103854 48%, #084c37 100%);
+      color: #ffffff;
+      padding: 28px 30px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #6ee7b7;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(110, 231, 183, 0.14);
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 231, 183, 0.28);
+    }
+
+    .cover-title {
+      font-size: 22pt;
+      font-weight: 800;
+      line-height: 1.24;
+      margin: 12px 0 6px;
+      color: #ffffff;
+    }
+
+    .cover-subtitle {
+      font-size: 10.5pt;
+      color: #cce0ec;
+      margin-bottom: 16px;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .cover-meta-item small {
+      display: block;
+      color: #93b0c4;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+    }
+
+    .cover-meta-item strong {
+      font-size: 9.2pt;
+      color: #f0f8fc;
+    }
+
+    h2 {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #0e2c42;
+      margin: 16px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #dce8e6;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #0f4c36;
+      margin: 10px 0 4px;
+    }
+
+    p {
+      margin-bottom: 7px;
+      color: #253d50;
+    }
+
+    ul {
+      margin: 4px 0 10px 18px;
+      color: #253d50;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+      font-size: 8.2pt;
+      background: #eef4f6;
+      color: #0f3d56;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .callout-success {
+      background: #f0faf5;
+      border-left: 4px solid #13835f;
+      padding: 10px 13px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+    }
+
+    .callout-amber {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 10px 13px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 10px 0 14px;
+    }
+
+    .metric-box {
+      background: #f5faf8;
+      border: 1px solid #d2e4dd;
+      padding: 10px 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #13835f;
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 8pt;
+      color: #4b6273;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+
+    .feature-item {
+      background: #fbfdfe;
+      border: 1px solid #d9e4e8;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .feature-item h4 {
+      font-size: 9.5pt;
+      color: #0e4c38;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .feature-item p {
+      font-size: 8.6pt;
+      color: #475c6e;
+      margin-bottom: 0;
+      line-height: 1.48;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 7.2pt;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .badge-done { background: #def7ec; color: #03543f; }
+    .badge-progress { background: #fef3c7; color: #92400e; }
+    .badge-future { background: #f1f5f9; color: #475569; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 8.6pt;
+    }
+
+    th {
+      background: #10354c;
+      color: #ffffff;
+      padding: 6px 8px;
+      text-align: left;
+      border: 1px solid #10354c;
+    }
+
+    td {
+      padding: 6px 8px;
+      border: 1px solid #dbe4e8;
+      vertical-align: top;
+      color: #233a4c;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fbfc;
+    }
+
+    .report-footer {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid #dce4e8;
+      display: flex;
+      justify-content: space-between;
+      color: #6b7f8f;
+      font-size: 8pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER BANNER -->
+  <div class="cover-card">
+    <span class="brand-eyebrow">Crime Watch BD · প্রগ্রেস আপডেট ২ (Milestone 2)</span>
+    <h1 class="cover-title">প্রকল্প অগ্রগতি ও সামগ্রিক অডিট প্রতিবেদন</h1>
+    <p class="cover-subtitle">
+      গ্লাস মরফিজম UI, Blood Finder ইন্টিগ্রেশন, স্বতন্ত্র Admin/Super Admin কনসোল, Proof Inspector এবং লাইভ Tracking ID সিস্টেম
+    </p>
+    <div class="cover-grid">
+      <div class="cover-meta-item">
+        <small>সংকলনকারী দল</small>
+        <strong>Team Headac</strong>
+      </div>
+      <div class="cover-meta-item">
+        <small>তারিখ</small>
+        <strong>২৯ নভেম্বর ২০২৬</strong>
+      </div>
+      <div class="cover-meta-item">
+        <small>টেক স্ট্যাক</small>
+        <strong>React 19 · Vite 8 · Router 7</strong>
+      </div>
+      <div class="cover-meta-item">
+        <small>বিল্ড ও লিন্ট</small>
+        <strong>0 Errors · 788ms Build</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. EXECUTIVE SUMMARY -->
+  <h2>১. নির্বাহী সারসংক্ষেপ ও বর্তমান বিল্ড স্থিতি</h2>
+  <p>
+    <strong>Crime Watch BD</strong> প্ল্যাটফর্মটি Milestone 1-এর প্রাথমিক বাংলা SPA ভিত্তি থেকে এখন একটি পূর্ণাঙ্গ ইন্টারেক্টিভ নাগরিক নিরাপত্তা, মডারেশন এবং ভিক্টিম-নিরাপদ প্রকাশনা প্রোটোটাইপে উন্নীত হয়েছে। বর্তমানে <code>frontend/</code> কোডবেসে <code>eslint .</code> পরীক্ষায় <strong>০টি ত্রুটি</strong> এবং <code>vite build</code> মাত্র <strong>৭৮৮ms</strong>-এ সফলভাবে সম্পন্ন হয়েছে।
+  </p>
+
+  <div class="metrics-row">
+    <div class="metric-box">
+      <div class="metric-num">৬টি স্টেট</div>
+      <div class="metric-label">রিপোর্ট ওয়ার্কফ্লো পর্যায়</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">৩ ধরন</div>
+      <div class="metric-label">Proof Inspector (ছবি/নথি/ভিডিও)</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">৮ / ৬৪ / ৪৯৫</div>
+      <div class="metric-label">বিভাগ / জেলা / উপজেলা</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">০ ত্রুটি</div>
+      <div class="metric-label">ESLint ও Vite প্রোডাকশন বিল্ড</div>
+    </div>
+  </div>
+
+  <!-- 2. MILESTONE 1 RECAP -->
+  <h2>২. মাইলফলক ১ সারসংক্ষেপ (পূর্ববর্তী অগ্রগতি)</h2>
+  <div class="callout-success">
+    <strong>পূর্ববর্তী ভিত্তি (Milestone 1 Baseline):</strong> বাংলা-ফার্স্ট নেভিগেশন শেল, ৫-ধাপের অভিযোগ দাখিল উইজার্ড (<code>/submit</code>), OCHA COD-AB যাচাইকৃত ৮ বিভাগ / ৬৪ জেলা / ৪৯৫ উপজেলার ক্যাসকেডিং ড্রপডাউন, ৫টি জাতীয় জরুরি হটলাইন (<code>999</code>, <code>109</code>, <code>1098</code>, <code>333</code>, <code>16430</code>), এবং কার্টোগ্রাফিক বাংলাদেশ ম্যাপ ব্যাকগ্রাউন্ড।
+  </div>
+
+  <!-- 3. MILESTONE 2 ACHIEVEMENTS -->
+  <h2>৩. মাইলফলক ২ অর্জনসমূহ (নতুন অগ্রগতি)</h2>
+  <div class="feature-grid">
+    <div class="feature-item">
+      <h4>১. ফ্রস্টেড-গ্লাস UI ও হোম-স্কোপড সাইডবার <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p>বাংলাদেশ ম্যাপ ব্যাকড্রপের ওপর ট্রান্সলুসেন্ট গ্লাস কার্ড ও <code>EmergencySidePanel</code> শুধুমাত্র হোম পেজে (<code>/</code>) সীমাবদ্ধ করা হয়েছে, যাতে অভ্যন্তরীণ পেজগুলো প্রশস্ত ও কেন্দ্রীভূত থাকে।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>২. প্রি-বিল্ট Blood Finder ইন্টিগ্রেশন <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p><code>https://bpi-blood-finder.web.app/</code>-এর <code>X-Frame-Options: SAMEORIGIN</code> বিবেচনায় ভাঙা iframe সরিয়ে হোম, ইমার্জেন্সি প্যানেল ও <code>/blood-finder</code> পেজে মসৃণ ডিরেক্ট নিউ-ট্যাব ও পলিশড রোজ-গ্লাস কার্ড যুক্ত হয়েছে।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>৩. স্বতন্ত্র Admin Console ও Proof Inspector <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p>পাবলিক নেভবার/সাইডবার/ফুটার ছাড়া <code>/admin/login</code> ও <code>/admin/dashboard</code> তৈরি। ৬টি স্টেট, বাংলা-এলাকা ফিল্টার, ছবি/ডকুমেন্ট/ভিডিও প্রুফ ভিউয়ার, <code>publishSafe</code> টগল এবং ৩-শর্তের ভিক্টিম-নিরাপদ প্রকাশনা চেকলিস্ট।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>৪. হিডেন Super Admin কনসোল ও অডিট লগ <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p>পাবলিক UI থেকে সম্পূর্ণ লুকানো <code>/super-admin/login</code> ও <code>/super-admin/dashboard</code>। অ্যাডমিন তৈরি, Pause/Resume (স্থগিত অ্যাডমিনের লগইন ব্লক), Delete কনফার্মেশন এবং লাইভ অডিট লগ।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>৫. লাইভ /submit → Admin কিউ ও Tracking ID <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p><code>/submit</code> থেকে রিপোর্ট জমা দিলে অনন্য <code>CWBD-2026-XXXX</code> ট্র্যাকিং আইডি তৈরি হয় এবং <code>sessionStorage</code>-ব্যাকড শেয়ার্ড স্টোরের মাধ্যমে সরাসরি অ্যাডমিন ড্যাশবোর্ডে যোগ হয়।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>৬. /reports ট্র্যাকিং সার্চ ও হোম সিঙ্ক <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p><code>/reports</code> পেজের শীর্ষে ট্র্যাকিং আইডি সার্চ বক্স, <code>Published</code> রিপোর্টের রিভিউ মডাল (শুধুমাত্র <code>publishSafe: true</code> প্রমাণসহ) এবং হোম পেজের (<code>/</code>) সাথে রিয়েল-টাইম সিঙ্কিং।</p>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- 4. ROUTE & ARCHITECTURE MATRIX -->
+  <h2>৪. বর্তমান রুট ও কনসোল আর্কিটেকচার</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">রুট পাথ</th>
+        <th style="width: 20%;">লেআউট ধরন</th>
+        <th style="width: 56%;">কার্যকারিতা ও নিরাপত্তা ব্যবস্থা</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>/</code></td>
+        <td><code>SiteLayout</code> (সাইডবারসহ)</td>
+        <td>হিরো, ৩-ধাপের গাইড, Blood Finder গ্লাস কার্ড, <code>EmergencySidePanel</code> এবং লাইভ <code>Published</code> প্রতিবেদন তালিকা।</td>
+      </tr>
+      <tr>
+        <td><code>/reports</code>, <code>/submit</code>, <code>/emergency</code>, <code>/privacy</code>, <code>/how-it-works</code>, <code>/blood-finder</code></td>
+        <td><code>SiteLayout</code> (সাইডবারবিহীন)</td>
+        <td>কেন্দ্রীভূত সিঙ্গেল-কলাম গ্লাস কার্ড; <code>/reports</code>-এ Tracking ID সার্চ বক্স; <code>/submit</code>-এ ৫-ধাপের ফর্ম ও ট্র্যাকিং কনফার্মেশন।</td>
+      </tr>
+      <tr>
+        <td><code>/admin/login</code> &amp; <code>/admin/dashboard</code></td>
+        <td><code>ConsoleLayout</code> (স্বতন্ত্র)</td>
+        <td>পাবলিক হেডার/সাইডবার/ফুটার ছাড়া মিনিমাল লগইন ও মডারেশন ওয়ার্কস্পেস; ৬টি স্টেট, Proof Inspector ও Victim-Safe চেকলিস্ট।</td>
+      </tr>
+      <tr>
+        <td><code>/super-admin/login</code> &amp; <code>/super-admin/dashboard</code></td>
+        <td><code>ConsoleLayout</code> (হিডেন)</td>
+        <td>রুট অ্যাক্সেস কী (<code>CWBD-ROOT-2026</code>) দ্বারা সুরক্ষিত; অ্যাডমিন তৈরি, Pause/Resume, Delete ও অডিট লগ।</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 5. REMAINING ROADMAP -->
+  <h2>৫. পরবর্তী রোডম্যাপ ও করণীয় (Milestone 3+)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 16%;">পর্যায়</th>
+        <th style="width: 28%;">পরিকল্পিত মাইলফলক</th>
+        <th style="width: 42%;">কারিগরি বিবরণ</th>
+        <th style="width: 14%;">অবস্থা</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Phase 1 &amp; 2</strong></td>
+        <td>Frontend, Glass UI &amp; Consoles</td>
+        <td>স্পা আর্কিটেকচার, Blood Finder, Admin/Super Admin কনসোল, Proof Inspector, Tracking ID।</td>
+        <td><span class="badge badge-done">সম্পন্ন</span></td>
+      </tr>
+      <tr>
+        <td><strong>Phase 3</strong></td>
+        <td>এনক্রিপ্টেড ব্যাকএন্ড ও ডাটাবেজ</td>
+        <td>Go বা Node.js/PostgreSQL ভিত্তিক TLS-এনক্রিপ্টেড API দিয়ে <code>sessionStorage</code> প্রতিস্থাপন।</td>
+        <td><span class="badge badge-progress">পরবর্তী ধাপ</span></td>
+      </tr>
+      <tr>
+        <td><strong>Phase 4</strong></td>
+        <td>EXIF স্ক্রাবিং ও মিডিয়া ভল্ট</td>
+        <td>আপলোডকৃত ছবি/ভিডিও থেকে স্বয়ংক্রিয় GPS/EXIF মেটাডেটা অপসারণ ও প্রাইভেট অবজেক্ট স্টোরেজ।</td>
+        <td><span class="badge badge-future">পরিকল্পিত</span></td>
+      </tr>
+      <tr>
+        <td><strong>Phase 5</strong></td>
+        <td>2FA, RBAC ও সাইবার অডিট</td>
+        <td>পর্যালোচকদের জন্য ২-ফ্যাক্টর অথেনটিকেশন, পেনেট্রেশন টেস্টিং ও আইনি ছাড়পত্র।</td>
+        <td><span class="badge badge-future">পরিকল্পিত</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-amber no-break">
+    <strong>নিরাপত্তা ও গোপনীয়তা নোট:</strong> বর্তমান <code>sessionStorage</code> স্টোরটি কেবল লোকাল ডেমো এবং প্রোটোটাইপ যাচাইয়ের জন্য। চূড়ান্ত পাবলিক লঞ্চের আগে প্রকৃত এনক্রিপ্টেড ব্যাকএন্ড ও 2FA সংযুক্ত করা আবশ্যক।
+  </div>
+
+  <div class="report-footer">
+    <span>Crime Watch BD · সংকলনকারী: Team Headac (Lead Architect &amp; Engineering Team)</span>
+    <span>প্রতিবেদন ফাইল: project-progress/Crime-Watch-BD-Progress-Update-2.pdf</span>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Crime Watch BD — সার্বিক প্রকল্প অগ্রগতি ও পরিচিতি প্রতিবেদন</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", "Segoe UI", sans-serif;
+      color: #1a3245;
+      font-size: 10pt;
+      line-height: 1.6;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Print helpers */
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+      padding-top: 10px;
+    }
+
+    .no-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Cover Page */
+    .cover-card {
+      background: linear-gradient(135deg, #0d283e 0%, #103854 45%, #084c37 100%);
+      color: #ffffff;
+      padding: 38px 34px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(13, 40, 62, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-card::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(19, 131, 95, 0.3) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 9pt;
+      font-weight: 700;
+      color: #5edbaf;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(94, 219, 175, 0.12);
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(94, 219, 175, 0.25);
+    }
+
+    .cover-title {
+      font-size: 26pt;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 16px 0 8px;
+      color: #ffffff;
+    }
+
+    .cover-subtitle {
+      font-size: 12.5pt;
+      color: #c7dbe6;
+      max-width: 90%;
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .cover-meta-item small {
+      display: block;
+      color: #8da4b5;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cover-meta-item strong {
+      font-size: 10.5pt;
+      color: #eaf3f8;
+    }
+
+    /* Headings */
+    h2 {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #0f2c42;
+      margin: 20px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #e1ebec;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #123e32;
+      margin: 14px 0 6px;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: #2b4255;
+      text-align: justify;
+    }
+
+    /* Callout & Notice Boxes */
+    .callout-success {
+      background: #f0faf5;
+      border-left: 4px solid #13835f;
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+    }
+
+    .callout-warning {
+      background: #fffcf3;
+      border-left: 4px solid #d97706;
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+    }
+
+    .callout-primary {
+      background: #f0f6fa;
+      border-left: 4px solid #0284c7;
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .badge-done {
+      background: #def7ec;
+      color: #03543f;
+      border: 1px solid #bcf0da;
+    }
+
+    .badge-progress {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-future {
+      background: #f3f4f6;
+      color: #4b5563;
+      border: 1px solid #e5e7eb;
+    }
+
+    /* Metric Counters */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .metric-box {
+      background: #f6faf9;
+      border: 1px solid #d4e6df;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #13835f;
+      line-height: 1;
+    }
+
+    .metric-label {
+      font-size: 8.5pt;
+      color: #4f6475;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 9pt;
+    }
+
+    th {
+      background: #11364d;
+      color: #ffffff;
+      padding: 7px 10px;
+      font-weight: 700;
+      text-align: left;
+      border: 1px solid #11364d;
+    }
+
+    td {
+      padding: 7px 10px;
+      border: 1px solid #dbe3e8;
+      vertical-align: middle;
+      color: #243c4e;
+    }
+
+    tr:nth-child(even) td {
+      background: #f9fbfc;
+    }
+
+    /* Card list */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .feature-item {
+      background: #ffffff;
+      border: 1px solid #dbe6e4;
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .feature-item h4 {
+      font-size: 9.5pt;
+      color: #127451;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .feature-item p {
+      font-size: 8.5pt;
+      color: #556877;
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    /* Lists */
+    ul, ol {
+      margin: 6px 0 12px 18px;
+      color: #2c4355;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    .report-footer {
+      margin-top: 24px;
+      padding-top: 10px;
+      border-top: 1px solid #dce4e8;
+      display: flex;
+      justify-content: space-between;
+      color: #7b8e9d;
+      font-size: 8pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE SECTION -->
+  <div class="cover-card">
+    <span class="brand-eyebrow">Crime Watch BD · অফিসিয়াল প্রজেক্ট ব্রিফ</span>
+    <h1 class="cover-title">প্রকল্প পরিচিতি ও সার্বিক অগ্রগতি প্রতিবেদন</h1>
+    <p class="cover-subtitle">জনস্বার্থে তথ্য, দায়িত্বশীল মানবিক পর্যালোচনা, নাগরিক সতর্কতা ও সার্বিক জননিরাপত্তা প্ল্যাটফর্ম</p>
+
+    <div class="cover-grid">
+      <div class="cover-meta-item">
+        <small>বর্তমান সংস্করণ</small>
+        <strong>Frontend v1.0.0 (Active)</strong>
+      </div>
+      <div class="cover-meta-item">
+        <small>প্রতিবেদনের তারিখ</small>
+        <strong>২২ নভেম্বর ২০২৬</strong>
+      </div>
+      <div class="cover-meta-item">
+        <small>বর্তমান নিরাপত্তা স্থিতি</small>
+        <strong>নো-স্টোরেজ পলিসি কার্যকর</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout-success">
+    <strong>প্রকল্পের বর্তমান অবস্থা:</strong> ফ্রন্টএন্ড আর্কিটেকচার, বাংলা-ফার্স্ট নেভিগেশন, বহু-ধাপ অভিযোগ দাখিল ইন্টারফেস, প্রিমিয়াম গ্লাস মরফিজম UI এবং কার্টোগ্রাফিক বাংলাদেশ ম্যাপ ব্যাকড্রপ সফলভাবে বাস্তবায়িত ও কার্যকর হয়েছে। নিরাপদ ব্যাকএন্ড তৈরি না হওয়া পর্যন্ত কোনো তথ্য সার্ভারে প্রেরিত বা সংরক্ষিত হয় না।
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2>১. প্রকল্পের নির্বাহী সারসংক্ষেপ (Executive Summary)</h2>
+  <p>
+    <strong>Crime Watch BD</strong> হলো বাংলাদেশের প্রেক্ষাপটে পরিকল্পিত একটি স্বতন্ত্র, দায়িত্বশীল জনস্বার্থ ও নাগরিক নিরাপত্তা প্ল্যাটফর্ম। এর উদ্দেশ্য হলো নাগরিকদের কাছ থেকে সুনির্দিষ্ট ঘটনার তথ্য, স্থান, সময় ও প্রমাণাদির রূপরেখা গ্রহণ করা, দায়িত্বশীল মানবীয় পর্যালোচনার মাধ্যমে তা যাচাই করা এবং জনস্বার্থে প্রয়োজনীয় সহায়তা প্রদান করা।
+  </p>
+  <div class="callout-primary">
+    <strong>মৌলিক আইনি ও নৈতিক নীতি:</strong> “অভিযোগ, তদন্ত ও আদালতের রায় সম্পূর্ণ পৃথক বিষয়। কোনো অভিযোগ জমা পড়লেই তা প্রমাণিত অপরাধ নয়। এই প্ল্যাটফর্ম কোনো ব্যক্তি বা সংস্থাকে অপরাধী হিসেবে ঘোষণা করে না।”
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2>২. প্রযুক্তিগত আর্কিটেকচার ও কাঠামো (Tech Stack)</h2>
+  <div class="metrics-row">
+    <div class="metric-box">
+      <div class="metric-num">৬টি</div>
+      <div class="metric-label">পূর্ণাঙ্গ ওয়েবসাইট পেজ</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">৮টি</div>
+      <div class="metric-label">প্রশাসনিক বিভাগ (JSON)</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">৬৪টি</div>
+      <div class="metric-label">জেলা ডেটা ক্যাটাগরি</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">৪৯৫টি</div>
+      <div class="metric-label">উপজেলা ক্যাসকেডিং স্তর</div>
+    </div>
+  </div>
+
+  <table>
+    <tr>
+      <th style="width: 25%;">উপাদান</th>
+      <th style="width: 35%;">ব্যবহৃত প্রযুক্তি / ফ্রেমওয়ার্ক</th>
+      <th style="width: 40%;">বাস্তবায়ন বিবরণ</th>
+    </tr>
+    <tr>
+      <td><strong>Core UI & SPA</strong></td>
+      <td>React 19, Vite v8, React Router DOM</td>
+      <td>সরাসরি ক্লায়েন্ট-সাইড রাউটিং, উচ্চগতির বান্ডলিং (~500ms build)</td>
+    </tr>
+    <tr>
+      <td><strong>ডিজাইন সিস্টেম</strong></td>
+      <td>Vanilla CSS Modules, Glassmorphism Tokens</td>
+      <td>ফ্রস্টেড গ্লাস গ্রেডিয়েন্ট, স্যাচুরেশন, ব্লার ও স্পেকুলার হাইলাইট</td>
+    </tr>
+    <tr>
+      <td><strong>আইকন ও গ্রাফিক্স</strong></td>
+      <td>Lucide React, Custom Cartographic SVG</td>
+      <td>বাংলাদেশের মানচিত্র, রাডার পালস রিং, নদীপথ ও সমন্বিত আইকন</td>
+    </tr>
+    <tr>
+      <td><strong>ভৌগোলিক ডেটাসেট</strong></td>
+      <td>OCHA COD-AB (HDX) Verified JSON</td>
+      <td>ক্যাসকেডিং বিভাগ → জেলা → উপজেলা নির্বাচন ব্যবস্থা</td>
+    </tr>
+    <tr>
+      <td><strong>নিরাপত্তা পলিসি</strong></td>
+      <td>Strict Client-Only Zero-Persistence</td>
+      <td>নো fetch/axios, নো localStorage, নো sessionStorage</td>
+    </tr>
+  </table>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- SECTION 3 -->
+  <h2>৩. বাস্তবায়িত মাইলফলকসমূহ (Completed Milestones)</h2>
+  <p>প্রকল্পের শুরু থেকে বর্তমান পর্যায় পর্যন্ত বাস্তবায়িত প্রধান কাজসমূহ নিচে তালিকাভুক্ত করা হলো:</p>
+
+  <div class="feature-grid">
+    <div class="feature-item">
+      <h4>১. পূর্ণাঙ্গ পেজ আর্কিটেকচার <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p>হোম, প্রকাশিত সিদ্ধান্ত, জরুরি সেবা, কার্যপ্রণালি, গোপনীয়তা ও অভিযোগ দাখিল—৬টি আলাদা পেজ ও রেসপন্সিভ হেডার/ফুটার সংযুক্ত।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>২. বহু-ধাপ অভিযোগ ফরম (/submit) <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p>স্টেপার, লোকেশন ক্যাসকেড, তারিখ/সময় মোড (সঠিক/আনুমানিক/অজানা), বিস্তারিত বিবরণ, প্রমাণ নির্বাচন ও রিভিউ সামারি কার্ড।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>৩. প্রিমিয়াম গ্লাস মরফিজম UI <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p>উচ্চ-ঘনত্বের অস্বচ্ছ সাদা কার্ডের পরিবর্তে ডুয়েল-লেয়ার ট্রান্সলুসেন্ট ফ্রস্টেড গ্লাস গ্রেডিয়েন্ট এবং ক্রিস্প বর্ডার হাইলাইট প্রয়োগ।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>৪. কার্টোগ্রাফিক বাংলাদেশ ম্যাপ <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p>১০০% ভ্যালিড ভেক্টর এসভিজি ব্যাকগ্রাউন্ড—বিভাগীয় সীমারেখা, পদ্মা-যমুনা-মেঘনা-কর্ণফুলী নদী ও ৮টি বিভাগীয় শহর স্পষ্ট দৃশ্যমান।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>৫. জিরো-পারসিস্টেন্স প্রাইভেসি <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p>বাস্তব অভিযোগ যাতে জমা না পড়ে সেজন্য স্পষ্ট সতর্কবার্তা, ডিসেবলড ফাইল আপলোড এবং লোকাল স্টোরেজ ব্লক করা হয়েছে।</p>
+    </div>
+
+    <div class="feature-item">
+      <h4>৬. কোড কোয়ালিটি ও পারফরম্যান্স <span class="badge badge-done">সম্পন্ন</span></h4>
+      <p>ESLint-এ ০টি ত্রুটি ও ০টি ওয়ার্নিং। প্রোডাকশন বিল্ড পুরোপুরি ত্রুটিমুক্ত (Built in 520ms)।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2>৪. পেজ ও ফিচার ম্যাট্রিক্স (Page & Route Matrix)</h2>
+  <table>
+    <tr>
+      <th>রুট পাথ</th>
+      <th>পৃষ্ঠার নাম</th>
+      <th>প্রধান উপাদান ও কার্যকারিতা</th>
+      <th>বর্তমান অবস্থা</th>
+    </tr>
+    <tr>
+      <td><code>/</code></td>
+      <td>হোমপেজ</td>
+      <td>হিরো সেকশন, ৩-ধাপের কর্মপ্রক্রিয়া, সাম্প্রতিক প্রতিবেদনের এম্পটি স্টেট</td>
+      <td><span class="badge badge-done">সক্রিয়</span></td>
+    </tr>
+    <tr>
+      <td><code>/submit</code></td>
+      <td>অভিযোগ দাখিল ইন্টারফেস</td>
+      <td>৫-ধাপের মাল্টি-স্টেপ ফরম, ক্যাসকেডিং ড্রপডাউন, এভিডেন্স টাইপস, প্রাক-দর্শন</td>
+      <td><span class="badge badge-done">UI সক্রিয়</span></td>
+    </tr>
+    <tr>
+      <td><code>/reports</code></td>
+      <td>প্রকাশিত সিদ্ধান্ত</td>
+      <td>আদালত ও নির্ভরযোগ্য সূত্রে পর্যালোচিত তথ্যের কাঠামো (কোনো ফেক কেস নেই)</td>
+      <td><span class="badge badge-done">সক্রিয়</span></td>
+    </tr>
+    <tr>
+      <td><code>/emergency</code></td>
+      <td>জরুরি সেবা ও হটলাইন</td>
+      <td>৯৯৯, ১০৯, ১০৯৮, ৩৩৩, ১৬৪৩০ হটলাইনের তথ্য ও জরুরি গাইডলাইন</td>
+      <td><span class="badge badge-done">সক্রিয়</span></td>
+    </tr>
+    <tr>
+      <td><code>/how-it-works</code></td>
+      <td>কার্যপ্রণালি</td>
+      <td>তথ্য গ্রহণ থেকে মানবিক পর্যালোচনা ও আইনি দায়িত্বশীল প্রকাশের ধাপ</td>
+      <td><span class="badge badge-done">সক্রিয়</span></td>
+    </tr>
+    <tr>
+      <td><code>/privacy</code></td>
+      <td>গোপনীয়তা ও নীতি</td>
+      <td>নাগরিক সুরক্ষা, পরিচয় গোপনীয়তার সীমাবদ্ধতা ও আইনি পরামর্শের বিবরণ</td>
+      <td><span class="badge badge-done">সক্রিয়</span></td>
+    </tr>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h2>৫. প্রশাসনিক ভৌগোলিক ডেটা বিশ্লেষণ</h2>
+  <p>অভিযোগ দাখিলের সময় নির্ভুল অবস্থান চিহ্নিত করার জন্য প্রকৃত সরকারি প্রশাসনিক স্তর ব্যবহৃত হচ্ছে:</p>
+  <ul>
+    <li><strong>বিভাগ (Division):</strong> ৮টি বিভাগ (ঢাকা, চট্টগ্রাম, রাজশাহী, খুলনা, বরিশাল, সিলেট, রংপুর, ময়মনসিংহ)।</li>
+    <li><strong>জেলা (District):</strong> ৬৪টি জেলা (বিভাগ অনুযায়ী ডায়নামিক ফিল্টারিং)।</li>
+    <li><strong>উপজেলা (Upazila):</strong> ৪৯৫টি উপজেলা (প্যারেন্ট জেলা নির্বাচনের পর স্বয়ংক্রিয়ভাবে লোড হয়)।</li>
+    <li><strong>ইউনিয়ন / ওয়ার্ড / মহল্লা:</strong> যেহেতু হালনাগাদ যাচাইকৃত তালিকা ডাটাবেজে নেই, তাই কোনো কাল্পনিক নাম তৈরি না করে নাগরিকদের জন্য স্পষ্ট ফ্রি-টেক্সট ফিল্ড রাখা হয়েছে।</li>
+  </ul>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- SECTION 6 -->
+  <h2>৬. নিরাপত্তা, নৈতিকতা ও আইনি সুরক্ষা ফ্রেমওয়ার্ক</h2>
+  <div class="callout-warning">
+    <strong>আইনি ও নৈতিক বিধিনিষেধ:</strong>
+    <ul>
+      <li>কোনো অভিযুক্ত ব্যক্তির নাম আদালত বা সরকারি নির্দেশ ছাড়া জনসমক্ষে একতরফা প্রকাশ করা সম্পূর্ণ নিষিদ্ধ।</li>
+      <li>প্ল্যাটফর্মে কোনো কাল্পনিক অভিযোগ (Fake Case), ভুয়া পরিসংখ্যান বা বিভ্রান্তিকর নমুনা তথ্য প্রদর্শিত হবে না।</li>
+      <li>অ্যাকাউন্টবিহীন তথ্য দাখিল করা হলেও সার্ভার বা নেটওয়ার্ক লগের কারণে ১০০% অ্যানোনিমিটি নিশ্চিত করা সম্ভব নয়—এই সত্যটি ব্যবহারকারীকে স্পষ্টভাবে জানানো হয়েছে।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 7 -->
+  <h2>৭. ভবিষ্যৎ উন্নয়ন রোডম্যাপ (Future Roadmap)</h2>
+  <table>
+    <tr>
+      <th style="width: 15%;">পর্যায়</th>
+      <th style="width: 30%;">পরিকল্পিত মাইলফলক</th>
+      <th style="width: 40%;">কাজের বিবরণ</th>
+      <th style="width: 15%;">অগ্রগতি</th>
+    </tr>
+    <tr>
+      <td><strong>Phase 1</strong></td>
+      <td>Frontend & Glass UI</td>
+      <td>রেসপন্সিভ ডিজাইন, ফরম ইন্টারফেস, মানচিত্র ব্যাকড্রপ, নো-স্টোরেজ পলিসি</td>
+      <td><span class="badge badge-done">১০০% সম্পন্ন</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 2</strong></td>
+      <td>নিরাপদ ব্যাকএন্ড ও এপিআই</td>
+      <td>Node.js/Express বা Go ভিত্তিক অডিটযোগ্য ও এনক্রিপ্টেড ব্যাকএন্ড সার্ভিস</td>
+      <td><span class="badge badge-progress">পরিকল্পনাধীন</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 3</strong></td>
+      <td>প্রাইভেট এভিডেন্স স্টোরেজ</td>
+      <td>এনক্রিপ্টেড ফাইল স্টোরেজ, EXIF/মেটাডাটা স্বয়ংক্রিয় স্ক্রাবিং ও হ্যাশিং</td>
+      <td><span class="badge badge-future">বাকি</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 4</strong></td>
+      <td>পর্যালোচক ড্যাশবোর্ড (RBAC)</td>
+      <td>অনুমোদিত তদন্তকারী ও পর্যালোচকদের জন্য ২-ফ্যাক্টর অথেনটিকেশন ও অডিট লগ</td>
+      <td><span class="badge badge-future">বাকি</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 5</strong></td>
+      <td>সাইবার অডিট ও ডেপ্লয়মেন্ট</td>
+      <td>আইনি বিশেষজ্ঞদের ছাড়পত্র, পেনেট্রেশন টেস্টিং এবং নিরাপদ পাবলিক হোস্টিং</td>
+      <td><span class="badge badge-future">বাকি</span></td>
+    </tr>
+  </table>
+
+  <!-- SECTION 8 -->
+  <div class="no-break" style="margin-top: 25px;">
+    <h2>৮. প্রকল্পের অনুমোদন ও মেটাডাটা</h2>
+    <div style="background: #f7faf9; border: 1px solid #d0e2db; border-radius: 8px; padding: 14px 18px; margin-top: 10px;">
+      <p style="margin-bottom: 6px;"><strong>প্রকল্পের নাম:</strong> Crime Watch BD</p>
+      <p style="margin-bottom: 6px;"><strong>প্রতিবেদন সংকলনকারী:</strong> Team Headac (Lead Architect & Engineering Team)</p>
+      <p style="margin-bottom: 6px;"><strong>সর্বশেষ সিস্টেম নিরীক্ষা:</strong> ২২ নভেম্বর ২০২৬, সন্ধ্যা ০৭:০০ ঘটিকা</p>
+      <p style="margin-bottom: 0;"><strong>ফাইল অবস্থান:</strong> <code>project-progress/Crime-Watch-BD-Project-Brief.pdf</code></p>
+    </div>
+  </div>
+
+  <div class="report-footer">
+    <span>Crime Watch BD — জনস্বার্থে তথ্য ও দায়িত্বশীল জবাবদিহি</span>
+    <span>পৃষ্ঠা ৩ / ৩ · সার্বিক অগ্রগতি প্রতিবেদন</span>
+  </div>
+
+</body>
+</html>
