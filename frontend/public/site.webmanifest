@@ -1,0 +1,23 @@
+{
+  "name": "Crime Watch BD — জনস্বার্থে তথ্য ও জবাবদিহি",
+  "short_name": "Crime Watch BD",
+  "description": "বাংলাদেশের জনস্বার্থমূলক অভিযোগ দাখিল, মানবিক যাচাই ও স্বচ্ছ ট্র্যাকিং প্ল্যাটফর্ম।",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#13835f",
+  "icons": [
+    {
+      "src": "/icon-192.png?v=3",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png?v=3",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
