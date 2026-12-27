@@ -54,7 +54,7 @@ export default function EmergencySidePanel() {
               <strong>{BLOOD_FINDER_SERVICE.title}</strong>
             </div>
           </div>
-          <p>{BLOOD_FINDER_SERVICE.subtitle} — নতুন ট্যাবে প্রি-বিল্ট ব্লাড ফাইন্ডার খুলুন।</p>
+          <p>{BLOOD_FINDER_SERVICE.subtitle}</p>
           <div className="sidebar-blood-actions">
             <a
               className="button button-blood-sm"

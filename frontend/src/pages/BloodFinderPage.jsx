@@ -18,9 +18,8 @@ export default function BloodFinderPage() {
         </div>
 
         <p className="page-lead">
-          {BLOOD_FINDER_SERVICE.description} আমাদের প্রি-বিল্ট ব্লাড ডোনার ও ব্লাড-গ্রুপ
-          ফাইন্ডার প্ল্যাটফর্মটি নির্বিঘ্নে ব্যবহার করতে নিচের বোতামে ক্লিক করে নতুন
-          ব্রাউজার ট্যাবে খুলুন।
+          {BLOOD_FINDER_SERVICE.description} ব্লাড ফাইন্ডার ব্যবহার করতে নিচের
+          বোতামে ক্লিক করে নতুন ব্রাউজার ট্যাবে খুলুন।
         </p>
 
         <div className="bf-action-bar">

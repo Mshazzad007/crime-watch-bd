@@ -35,10 +35,7 @@ export default function EmergencyPage() {
               <span>{BLOOD_FINDER_SERVICE.title}</span>
               <Droplets size={18} />
             </div>
-            <p>
-              {BLOOD_FINDER_SERVICE.description} সরাসরি নতুন ট্যাবে আমাদের প্রি-বিল্ট
-              রক্তদাতা ও ব্লাড-গ্রুপ সন্ধান প্ল্যাটফর্ম খুলুন।
-            </p>
+            <p>{BLOOD_FINDER_SERVICE.description}</p>
             <div className="blood-card-links">
               <a
                 className="button button-blood"
