@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.crimewatchbd.admin",
+      "sha256_cert_fingerprints": [
+        "E3:F9:47:B1:A4:1E:46:EA:10:5D:F9:88:04:BA:34:02:FA:8A:DA:10:AA:9A:0A:12:2C:C5:06:4A:FC:77:A0:D0"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.crimewatchbd.superadmin",
+      "sha256_cert_fingerprints": [
+        "6B:C0:A1:D6:D1:5E:79:2B:C3:F1:D0:E8:D6:92:44:5A:2A:2A:CF:56:53:30:C3:A9:D4:63:E4:D9:53:39:CA:E8"
+      ]
+    }
+  }
+]
