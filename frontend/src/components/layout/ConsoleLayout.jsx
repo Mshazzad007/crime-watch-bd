@@ -1,8 +1,14 @@
+import { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 import BangladeshMapBackdrop from './BangladeshMapBackdrop.jsx'
 import SupabaseConfigBanner from '../ui/SupabaseConfigBanner.jsx'
+import { initConsolePwa } from '../../utils/pwaInstall.js'
 
 export default function ConsoleLayout({ centered = false }) {
+  useEffect(() => {
+    initConsolePwa()
+  }, [])
+
   return (
     <div className="app-shell console-shell">
       <BangladeshMapBackdrop />

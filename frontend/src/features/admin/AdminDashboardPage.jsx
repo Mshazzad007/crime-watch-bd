@@ -21,6 +21,7 @@ import {
   useModeration,
 } from '../../context/moderationStore.js'
 import ProofInspector from './ProofInspector.jsx'
+import PwaInstallButton from '../../components/ui/PwaInstallButton.jsx'
 
 const statusMap = Object.fromEntries(REPORT_STATUSES.map((s) => [s.key, s]))
 const DIVISIONS = adminGeoData?.data?.division || []
@@ -221,6 +222,7 @@ export default function AdminDashboardPage() {
             </small>
           </div>
           <span className="mod-status-chip tone-published">Active</span>
+          <PwaInstallButton />
           <button
             type="button"
             className="button button-secondary mod-logout-btn"

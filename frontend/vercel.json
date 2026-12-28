@@ -1,5 +1,25 @@
 {
+  "headers": [
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    }
+  ],
   "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/login", "destination": "/admin.html" },
+    { "source": "/admin/dashboard", "destination": "/admin.html" },
+    { "source": "/super-admin", "destination": "/superadmin.html" },
+    { "source": "/super-admin/login", "destination": "/superadmin.html" },
+    { "source": "/super-admin/dashboard", "destination": "/superadmin.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

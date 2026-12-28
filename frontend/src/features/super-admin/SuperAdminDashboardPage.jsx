@@ -12,6 +12,7 @@ import {
   UserPlus,
 } from 'lucide-react'
 import { DIVISION_SCOPES, useModeration } from '../../context/moderationStore.js'
+import PwaInstallButton from '../../components/ui/PwaInstallButton.jsx'
 
 const ACTION_LABELS = {
   created: { label: 'অ্যাডমিন তৈরি', tone: 'published' },
@@ -150,6 +151,7 @@ export default function SuperAdminDashboardPage() {
             <span>{currentProfile.name}</span>
             <small>{currentProfile.adminCode} · সকল অ্যাডমিন ও অডিট নিয়ন্ত্রণ</small>
           </div>
+          <PwaInstallButton />
           <button
             type="button"
             className="button button-secondary mod-logout-btn"
