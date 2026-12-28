@@ -1,6 +1,12 @@
 {
   "headers": [
     {
+      "source": "/(.*\\.webmanifest)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
+      ]
+    },
+    {
       "source": "/.well-known/assetlinks.json",
       "headers": [
         { "key": "Content-Type", "value": "application/json; charset=utf-8" }
@@ -20,6 +26,9 @@
     { "source": "/super-admin", "destination": "/superadmin.html" },
     { "source": "/super-admin/login", "destination": "/superadmin.html" },
     { "source": "/super-admin/dashboard", "destination": "/superadmin.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!icons/|assets/|\\.well-known/|sw\\.js$|robots\\.txt$|sitemap\\.xml$|[^/]+\\.webmanifest$|[^/]+\\.png$|[^/]+\\.ico$|[^/]+\\.svg$|[^/]+\\.mp4$|[^/]+\\.html$|[^/]+\\.json$).*)",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -67,3 +67,11 @@ model_capabilities.yaml
 
 # Local final presentation
 final presentation/
+
+# Android / TWA Signing & Build Artifacts
+*.keystore
+*.jks
+*.apk
+*.aab
+android-twa/
+
